@@ -25,6 +25,9 @@
     body {
       font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
       background-color: var(--bg);
+      /* Subtle tiled random-graph SVG background */
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg stroke='%231d4e89' stroke-opacity='0.075' stroke-width='1' fill='none'%3E%3Cline x1='28' y1='34' x2='112' y2='22'/%3E%3Cline x1='112' y1='22' x2='196' y2='58'/%3E%3Cline x1='28' y1='34' x2='76' y2='118'/%3E%3Cline x1='112' y1='22' x2='76' y2='118'/%3E%3Cline x1='112' y1='22' x2='156' y2='126'/%3E%3Cline x1='196' y1='58' x2='156' y2='126'/%3E%3Cline x1='196' y1='58' x2='244' y2='132'/%3E%3Cline x1='76' y1='118' x2='156' y2='126'/%3E%3Cline x1='76' y1='118' x2='38' y2='208'/%3E%3Cline x1='156' y1='126' x2='122' y2='224'/%3E%3Cline x1='156' y1='126' x2='222' y2='212'/%3E%3Cline x1='244' y1='132' x2='222' y2='212'/%3E%3Cline x1='38' y1='208' x2='122' y2='224'/%3E%3Cline x1='122' y1='224' x2='222' y2='212'/%3E%3Cline x1='244' y1='132' x2='260' y2='124'/%3E%3Cline x1='0' y1='124' x2='76' y2='118'/%3E%3C/g%3E%3Cg fill='%231d4e89' fill-opacity='0.12'%3E%3Ccircle cx='28' cy='34' r='2.2'/%3E%3Ccircle cx='112' cy='22' r='2.6'/%3E%3Ccircle cx='196' cy='58' r='2.2'/%3E%3Ccircle cx='76' cy='118' r='2.6'/%3E%3Ccircle cx='156' cy='126' r='2.8'/%3E%3Ccircle cx='244' cy='132' r='2.1'/%3E%3Ccircle cx='38' cy='208' r='2.2'/%3E%3Ccircle cx='122' cy='224' r='2.4'/%3E%3Ccircle cx='222' cy='212' r='2.2'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: repeat;
       color: var(--text);
       line-height: 1.68;
       margin: 0;
@@ -33,34 +36,17 @@
     }
 
     .container {
-      max-width: 750px;
-      margin: 44px auto 64px;
-      padding: 0 24px;
+      max-width: 740px;
+      margin: 44px auto 56px;
+      padding: 36px 36px 40px;
+      background-color: rgba(252, 252, 250, 0.92);
+      border: 1px solid rgba(228, 228, 222, 0.8);
+      border-radius: 6px;
     }
 
-    /* Header & Subtle Graph Banner */
+    /* Header */
     header {
-      position: relative;
       margin-bottom: 2rem;
-      padding: 22px 24px 14px;
-      border-radius: 10px;
-      background: linear-gradient(180deg, #f5f8fc 0%, #fcfcfa 100%);
-      border: 1px solid var(--border);
-      overflow: hidden;
-    }
-
-    #graph-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    .header-content {
-      position: relative;
-      z-index: 1;
     }
 
     .header-top {
@@ -75,19 +61,18 @@
       height: 124px;
       object-fit: cover;
       object-position: top center;
-      border-radius: 10px;
+      border-radius: 8px;
       border: 1px solid var(--border);
-      box-shadow: 0 4px 14px rgba(29, 78, 137, 0.08);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
       flex-shrink: 0;
-      background-color: var(--surface);
     }
 
     h1 {
-      font-size: 2.15rem;
+      font-size: 2.1rem;
       margin: 0 0 0.3rem 0;
       font-weight: 600;
       letter-spacing: -0.02em;
-      line-height: 1.18;
+      line-height: 1.2;
     }
 
     .meta {
@@ -102,54 +87,36 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px 10px;
-      margin-top: 0.7rem;
+      gap: 10px;
+      margin-top: 0.65rem;
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
     }
 
     .cv-btn {
       display: inline-block;
       background-color: var(--accent);
       color: #ffffff;
-      padding: 5px 12px;
-      border-radius: 5px;
+      padding: 4px 11px;
+      border-radius: 4px;
       font-weight: 500;
       font-size: 0.82rem;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      transition: opacity 0.15s ease;
     }
 
     .cv-btn:hover {
-      opacity: 0.92;
-      transform: translateY(-1px);
+      opacity: 0.9;
       text-decoration: none;
-    }
-
-    .copy-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-family: "Inter", sans-serif;
-      font-size: 0.72rem;
-      padding: 2px 6px;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .copy-btn:hover {
-      color: var(--accent);
-      border-color: var(--accent);
-      background-color: #fff;
     }
 
     /* Navigation */
     nav {
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 0.84rem;
-      margin-top: 1.35rem;
-      padding-top: 11px;
+      margin-top: 1.5rem;
+      padding: 11px 0;
       border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
       gap: 6px 20px;
@@ -174,7 +141,7 @@
       letter-spacing: 0.08em;
       font-weight: 600;
       color: var(--accent);
-      margin-top: 2.5rem;
+      margin-top: 2.6rem;
       margin-bottom: 1rem;
       padding-bottom: 6px;
       border-bottom: 1px solid var(--border);
@@ -210,14 +177,8 @@
       color: var(--text);
       background-color: var(--surface);
       border: 1px solid var(--border);
-      padding: 4px 12px;
+      padding: 4px 11px;
       border-radius: 999px;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-    }
-
-    .interest-pill:hover {
-      border-color: var(--accent);
-      background-color: var(--accent-soft);
     }
 
     /* Ongoing Projects */
@@ -228,11 +189,8 @@
     }
 
     .project-item {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      border-radius: 6px;
-      padding: 14px 16px;
+      border-left: 2px solid var(--border);
+      padding-left: 16px;
       font-size: 1rem;
     }
 
@@ -249,7 +207,7 @@
     }
 
     .pub-item {
-      padding: 13px 0;
+      padding: 12px 0;
       border-bottom: 1px solid #efefe9;
       font-size: 1rem;
     }
@@ -282,13 +240,12 @@
 
     .pub-links {
       display: inline-flex;
-      flex-wrap: wrap;
       gap: 6px;
       margin-left: 6px;
       vertical-align: baseline;
     }
 
-    .tag, .note-btn {
+    .tag {
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 0.74rem;
       font-style: normal;
@@ -302,33 +259,10 @@
       transition: background-color 0.15s ease, color 0.15s ease;
     }
 
-    .note-btn {
-      background-color: var(--surface);
-      color: var(--muted);
-      border-color: var(--border);
-      cursor: pointer;
-    }
-
-    .tag:hover, .note-btn:hover {
+    .tag:hover {
       background-color: var(--accent);
       color: #fff;
-      border-color: var(--accent);
       text-decoration: none;
-    }
-
-    .pub-note {
-      display: none;
-      margin-top: 8px;
-      padding: 9px 12px;
-      background-color: var(--surface);
-      border-left: 2px solid var(--accent);
-      border-radius: 0 4px 4px 0;
-      font-size: 0.92rem;
-      color: #374151;
-    }
-
-    .pub-note.open {
-      display: block;
     }
 
     /* Two-column rows for Teaching, Background, Awards */
@@ -340,7 +274,7 @@
 
     .cv-row {
       display: grid;
-      grid-template-columns: 165px 1fr;
+      grid-template-columns: 135px 1fr;
       gap: 16px;
       align-items: baseline;
     }
@@ -370,7 +304,7 @@
     }
 
     .misc-list li {
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.55rem;
       font-size: 1rem;
     }
 
@@ -388,12 +322,12 @@
       gap: 8px;
     }
 
-    @media (max-width: 620px) {
+    @media (max-width: 600px) {
       .container {
-        margin: 28px auto 44px;
-      }
-      header {
-        padding: 18px 16px 12px;
+        margin: 0;
+        padding: 24px 20px 36px;
+        border: none;
+        border-radius: 0;
       }
       .header-top {
         flex-direction: column-reverse;
@@ -411,50 +345,43 @@
     }
 
     @media print {
-      body { border-top: none; background: #fff; }
-      header { background: #fff; border: none; padding: 0; }
-      #graph-canvas, nav, .cv-btn, .copy-btn, .note-btn { display: none; }
+      body { border-top: none; background: #fff; background-image: none; }
+      .container { border: none; padding: 0; margin: 0; }
+      nav { display: none; }
+      .cv-btn { display: none; }
     }
   </style>
 </head>
 <body>
   <div class="container">
 
-    <header id="top-header">
-      <canvas id="graph-canvas"></canvas>
-      <div class="header-content">
-        <div class="header-top">
-          <div>
-            <h1>Mihir Hasabnis</h1>
-            <p class="meta">
-              Assistant Professor of Applied Mathematics<br>
-              School of Computing and Data Sciences, FLAME University
-            </p>
-            <div class="header-links">
-              <a class="cv-btn" href="cv.pdf">Curriculum Vitae (PDF)</a>
-              <span>
-                <a id="flame-email" href="mailto:mihir.hasabnis@flame.edu.in">mihir.hasabnis@flame.edu.in</a>
-                <button class="copy-btn" type="button" onclick="copyText('mihir.hasabnis@flame.edu.in', this)">Copy</button>
-              </span>
-              <span>
-                <a id="gmail-email" href="mailto:mihirhasabanis@gmail.com">mihirhasabanis@gmail.com</a>
-                <button class="copy-btn" type="button" onclick="copyText('mihirhasabanis@gmail.com', this)">Copy</button>
-              </span>
-            </div>
+    <header>
+      <div class="header-top">
+        <div>
+          <h1>Mihir Hasabnis</h1>
+          <p class="meta">
+            Assistant Professor of Applied Mathematics<br>
+            School of Computing and Data Sciences, FLAME University
+          </p>
+          <div class="header-links">
+            <a class="cv-btn" href="cv.pdf">Curriculum Vitae (PDF)</a>
+            <a href="mailto:mihir.hasabnis@flame.edu.in">mihir.hasabnis@flame.edu.in</a>
+            <span style="color: var(--border);">|</span>
+            <a href="mailto:mihirhasabanis@gmail.com">mihirhasabanis@gmail.com</a>
           </div>
-          <img src="photo.jpg" alt="Mihir Hasabnis" class="headshot">
         </div>
-
-        <nav>
-          <a href="#research">Research</a>
-          <a href="#projects">Projects</a>
-          <a href="#publications">Publications</a>
-          <a href="#teaching">Teaching</a>
-          <a href="#background">Background</a>
-          <a href="#awards">Awards</a>
-          <a href="#misc">Misc</a>
-        </nav>
+        <img src="photo.jpg" alt="Mihir Hasabnis" class="headshot">
       </div>
+
+      <nav>
+        <a href="#research">Research</a>
+        <a href="#projects">Projects</a>
+        <a href="#publications">Publications</a>
+        <a href="#teaching">Teaching</a>
+        <a href="#background">Background</a>
+        <a href="#awards">Awards</a>
+        <a href="#misc">Misc</a>
+      </nav>
     </header>
 
     <p>
@@ -489,11 +416,7 @@
         <span class="pub-links">
           <a class="tag" href="https://openreview.net/forum?id=uaW2R4cjK9">OpenReview</a>
           <a class="tag" href="https://arxiv.org/abs/2608.18696">arXiv</a>
-          <button class="note-btn" type="button" onclick="toggleNote('note-1', this)">Context</button>
         </span>
-        <div id="note-1" class="pub-note">
-          Examines how iterative fine-tuning and data curation improve recognition accuracy on visually complex historical Sanskrit manuscript imagery.
-        </div>
       </li>
       <li class="pub-item">
         <span class="pub-title">Towards Text-Line Segmentation of Historical Documents Using Graph Neural Networks</span>
@@ -502,11 +425,7 @@
         <span class="pub-links">
           <a class="tag" href="https://openreview.net/forum?id=0GoutqIh3l">OpenReview</a>
           <a class="tag" href="https://proceedings.mlr.press/v326/">PMLR</a>
-          <button class="note-btn" type="button" onclick="toggleNote('note-2', this)">Context</button>
         </span>
-        <div id="note-2" class="pub-note">
-          Models historical document layout and text-line grouping using graph-based representations and graph neural networks.
-        </div>
       </li>
       <li class="pub-item">
         <span class="pub-title">Colorful Hamilton cycles in random graphs</span>
@@ -574,13 +493,7 @@
         <div class="cv-desc">MATH203 Introduction to Probability and Statistics</div>
       </div>
       <div class="cv-row">
-        <div class="cv-date">Teaching Assistantships</div>
-        <div class="cv-desc">
-          Causal Inference (IISER Pune, Summer 2024); Combinatorics (CMU, Spring 2022); Putnam Seminar Course (CMU, Fall 2021); Concepts of Mathematics (CMU, Fall 2016, Fall 2017, Fall 2018, Spring 2020, Spring 2021); Calculus 2 (CMU, Spring 2019); Calculus 2 for Biologists and Chemists (CMU, Spring 2017)
-        </div>
-      </div>
-      <div class="cv-row">
-        <div class="cv-date">Committee Service</div>
+        <div class="cv-date">Service</div>
         <div class="cv-desc">Member, Center for Mathematical Modelling Committee</div>
       </div>
     </div>
@@ -650,9 +563,8 @@
 
     <h2 id="misc">Miscellaneous</h2>
     <ul class="misc-list">
-      <li><strong>Talks &amp; Math Outreach:</strong> I really enjoy math education and giving general-audience talks that spark curiosity about the subject. Not long ago I spoke about the necklace-splitting problem and the Borsuk–Ulam theorem, and before that I gave a talk on Catalan numbers.</li>
-      <li><strong>Olympiad Mentoring:</strong> I love good problem-solving and have helped mentor students for Mathematical Olympiads (2012, 2013, 2017), along with helping out with the Putnam Seminar at CMU.</li>
-      <li><strong>Outside of work:</strong> Cooking food from all over the world, hiking in the Himalayas and around Pune, puzzlehunts, board games, playing chess while commuting, and following sports.</li>
+      <li><strong>Math Olympiad Mentoring:</strong> I enjoy problem-solving and have helped train students for Mathematical Olympiads (2012, 2013, 2017) as well as assisting with the Putnam Seminar at CMU.</li>
+      <li><strong>Outside of work:</strong> [Add a line here about what you enjoy—e.g., hiking around Pune, reading, chess, music, or sports.]</li>
     </ul>
 
     <footer>
@@ -661,121 +573,5 @@
     </footer>
 
   </div>
-
-  <script>
-    function copyText(text, btn) {
-      navigator.clipboard.writeText(text).then(() => {
-        const prev = btn.textContent;
-        btn.textContent = "Copied";
-        setTimeout(() => { btn.textContent = prev; }, 1400);
-      });
-    }
-
-    function toggleNote(id, btn) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const isOpen = el.classList.toggle("open");
-      btn.textContent = isOpen ? "Hide" : "Context";
-    }
-
-    // Subtle random-graph animation inside the header
-    (function () {
-      const canvas = document.getElementById("graph-canvas");
-      const header = document.getElementById("top-header");
-      if (!canvas || !header) return;
-      const ctx = canvas.getContext("2d");
-
-      let width = 0, height = 0;
-      const nodes = [];
-      const nodeCount = 18;
-      const mouse = { x: -999, y: -999 };
-
-      function resize() {
-        const rect = header.getBoundingClientRect();
-        const dpr = window.devicePixelRatio || 1;
-        width = rect.width;
-        height = rect.height;
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-
-      function initNodes() {
-        nodes.length = 0;
-        for (let i = 0; i < nodeCount; i++) {
-          nodes.push({
-            x: Math.random() * width,
-            y: Math.random() * height,
-            vx: (Math.random() - 0.5) * 0.25,
-            vy: (Math.random() - 0.5) * 0.25,
-            r: 1.6 + Math.random() * 1.4
-          });
-        }
-      }
-
-      header.addEventListener("mousemove", (e) => {
-        const rect = header.getBoundingClientRect();
-        mouse.x = e.clientX - rect.left;
-        mouse.y = e.clientY - rect.top;
-      });
-
-      header.addEventListener("mouseleave", () => {
-        mouse.x = -999;
-        mouse.y = -999;
-      });
-
-      window.addEventListener("resize", () => {
-        resize();
-      });
-
-      function step() {
-        ctx.clearRect(0, 0, width, height);
-
-        for (let i = 0; i < nodes.length; i++) {
-          const n = nodes[i];
-          n.x += n.vx;
-          n.y += n.vy;
-
-          if (n.x < 0 || n.x > width) n.vx *= -1;
-          if (n.y < 0 || n.y > height) n.vy *= -1;
-
-          // Gentle attraction toward cursor when nearby
-          const dxm = mouse.x - n.x;
-          const dym = mouse.y - n.y;
-          const distM = Math.hypot(dxm, dym);
-          if (distM < 110 && distM > 1) {
-            n.x += (dxm / distM) * 0.35;
-            n.y += (dym / distM) * 0.35;
-          }
-
-          for (let j = i + 1; j < nodes.length; j++) {
-            const m = nodes[j];
-            const dist = Math.hypot(n.x - m.x, n.y - m.y);
-            const maxDist = 115;
-            if (dist < maxDist) {
-              const alpha = (1 - dist / maxDist) * 0.14;
-              ctx.strokeStyle = `rgba(29, 78, 137, ${alpha.toFixed(3)})`;
-              ctx.lineWidth = 1;
-              ctx.beginPath();
-              ctx.moveTo(n.x, n.y);
-              ctx.lineTo(m.x, m.y);
-              ctx.stroke();
-            }
-          }
-
-          ctx.fillStyle = "rgba(29, 78, 137, 0.22)";
-          ctx.beginPath();
-          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        requestAnimationFrame(step);
-      }
-
-      resize();
-      initNodes();
-      step();
-    })();
-  </script>
 </body>
 </html>
