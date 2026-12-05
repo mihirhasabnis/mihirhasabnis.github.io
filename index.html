@@ -25,6 +25,9 @@
     body {
       font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
       background-color: var(--bg);
+      /* Subtle tiled random-graph SVG background */
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg stroke='%231d4e89' stroke-opacity='0.075' stroke-width='1' fill='none'%3E%3Cline x1='28' y1='34' x2='112' y2='22'/%3E%3Cline x1='112' y1='22' x2='196' y2='58'/%3E%3Cline x1='28' y1='34' x2='76' y2='118'/%3E%3Cline x1='112' y1='22' x2='76' y2='118'/%3E%3Cline x1='112' y1='22' x2='156' y2='126'/%3E%3Cline x1='196' y1='58' x2='156' y2='126'/%3E%3Cline x1='196' y1='58' x2='244' y2='132'/%3E%3Cline x1='76' y1='118' x2='156' y2='126'/%3E%3Cline x1='76' y1='118' x2='38' y2='208'/%3E%3Cline x1='156' y1='126' x2='122' y2='224'/%3E%3Cline x1='156' y1='126' x2='222' y2='212'/%3E%3Cline x1='244' y1='132' x2='222' y2='212'/%3E%3Cline x1='38' y1='208' x2='122' y2='224'/%3E%3Cline x1='122' y1='224' x2='222' y2='212'/%3E%3Cline x1='244' y1='132' x2='260' y2='124'/%3E%3Cline x1='0' y1='124' x2='76' y2='118'/%3E%3C/g%3E%3Cg fill='%231d4e89' fill-opacity='0.12'%3E%3Ccircle cx='28' cy='34' r='2.2'/%3E%3Ccircle cx='112' cy='22' r='2.6'/%3E%3Ccircle cx='196' cy='58' r='2.2'/%3E%3Ccircle cx='76' cy='118' r='2.6'/%3E%3Ccircle cx='156' cy='126' r='2.8'/%3E%3Ccircle cx='244' cy='132' r='2.1'/%3E%3Ccircle cx='38' cy='208' r='2.2'/%3E%3Ccircle cx='122' cy='224' r='2.4'/%3E%3Ccircle cx='222' cy='212' r='2.2'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: repeat;
       color: var(--text);
       line-height: 1.68;
       margin: 0;
@@ -34,8 +37,11 @@
 
     .container {
       max-width: 740px;
-      margin: 52px auto 64px;
-      padding: 0 24px;
+      margin: 44px auto 56px;
+      padding: 36px 36px 40px;
+      background-color: rgba(252, 252, 250, 0.92);
+      border: 1px solid rgba(228, 228, 222, 0.8);
+      border-radius: 6px;
     }
 
     /* Header */
@@ -291,6 +297,17 @@
       margin-top: 2px;
     }
 
+    /* Miscellaneous */
+    .misc-list {
+      padding-left: 1.2rem;
+      margin: 0;
+    }
+
+    .misc-list li {
+      margin-bottom: 0.55rem;
+      font-size: 1rem;
+    }
+
     /* Footer */
     footer {
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -307,7 +324,10 @@
 
     @media (max-width: 600px) {
       .container {
-        margin-top: 32px;
+        margin: 0;
+        padding: 24px 20px 36px;
+        border: none;
+        border-radius: 0;
       }
       .header-top {
         flex-direction: column-reverse;
@@ -325,7 +345,8 @@
     }
 
     @media print {
-      body { border-top: none; background: #fff; }
+      body { border-top: none; background: #fff; background-image: none; }
+      .container { border: none; padding: 0; margin: 0; }
       nav { display: none; }
       .cv-btn { display: none; }
     }
@@ -359,6 +380,7 @@
         <a href="#teaching">Teaching</a>
         <a href="#background">Background</a>
         <a href="#awards">Awards</a>
+        <a href="#misc">Misc</a>
       </nav>
     </header>
 
@@ -472,7 +494,7 @@
       </div>
       <div class="cv-row">
         <div class="cv-date">Service</div>
-        <div class="cv-desc">Member, Center for Mathematical Modelling </div>
+        <div class="cv-desc">Member, Center for Mathematical Modelling Committee</div>
       </div>
     </div>
 
@@ -538,6 +560,12 @@
         <div class="cv-desc">Kishore Vaigyanik Protsahan Yojana (KVPY) Scholarship</div>
       </div>
     </div>
+
+    <h2 id="misc">Miscellaneous</h2>
+    <ul class="misc-list">
+      <li><strong>Math Olympiad Mentoring:</strong> I enjoy problem-solving and have helped train students for Mathematical Olympiads (2012, 2013, 2017) as well as assisting with the Putnam Seminar at CMU.</li>
+      <li><strong>Outside of work:</strong> [Add a line here about what you enjoy—e.g., hiking around Pune, reading, chess, music, or sports.]</li>
+    </ul>
 
     <footer>
       <span>Mihir Hasabnis · FLAME University</span>
