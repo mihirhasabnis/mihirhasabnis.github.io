@@ -4,14 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mihir Hasabnis — FLAME University</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #fcfcfa;
-      --text: #222222;
-      --muted: #5a5a5a;
+      --surface: #f7f7f4;
+      --text: #1f2328;
+      --muted: #57606a;
       --accent: #1d4e89;
-      --border: #e2e2dc;
-      --tag-bg: #f2f4f7;
+      --accent-soft: #eef3f8;
+      --border: #e4e4de;
     }
 
     html {
@@ -19,98 +23,129 @@
     }
 
     body {
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.68;
       margin: 0;
       border-top: 4px solid var(--accent);
+      -webkit-font-smoothing: antialiased;
     }
 
     .container {
-      max-width: 720px;
-      margin: 48px auto;
+      max-width: 740px;
+      margin: 52px auto 64px;
       padding: 0 24px;
     }
 
+    /* Header */
     header {
-      margin-bottom: 1.75rem;
+      margin-bottom: 2rem;
     }
 
     .header-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 24px;
+      gap: 28px;
     }
 
     .headshot {
-      width: 112px;
-      height: 112px;
+      width: 124px;
+      height: 124px;
       object-fit: cover;
-      border-radius: 6px;
+      object-position: top center;
+      border-radius: 8px;
       border: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
       flex-shrink: 0;
     }
 
-    @media (max-width: 560px) {
-      .header-top {
-        flex-direction: column-reverse;
-        align-items: flex-start;
-        gap: 16px;
-      }
-      .headshot {
-        width: 96px;
-        height: 96px;
-      }
-    }
-
     h1 {
-      font-size: 2rem;
-      margin: 0 0 0.35rem 0;
-      font-weight: normal;
-      letter-spacing: -0.01em;
+      font-size: 2.1rem;
+      margin: 0 0 0.3rem 0;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
     }
 
     .meta {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.92rem;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.9rem;
       color: var(--muted);
       margin: 0;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
+    .header-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 0.65rem;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.86rem;
+    }
+
+    .cv-btn {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #ffffff;
+      padding: 4px 11px;
+      border-radius: 4px;
+      font-weight: 500;
+      font-size: 0.82rem;
+      transition: opacity 0.15s ease;
+    }
+
+    .cv-btn:hover {
+      opacity: 0.9;
+      text-decoration: none;
+    }
+
+    /* Navigation */
     nav {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.85rem;
-      margin-top: 1.25rem;
-      padding: 10px 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.84rem;
+      margin-top: 1.5rem;
+      padding: 11px 0;
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 20px;
     }
 
     nav a {
-      margin-right: 16px;
       color: var(--muted);
       font-weight: 500;
+      transition: color 0.15s ease;
     }
 
     nav a:hover {
       color: var(--accent);
+      text-decoration: none;
     }
 
+    /* Headings & Text */
     h2 {
-      font-size: 1.2rem;
-      margin-top: 2.25rem;
-      margin-bottom: 0.85rem;
-      padding-bottom: 5px;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 2.6rem;
+      margin-bottom: 1rem;
+      padding-bottom: 6px;
       border-bottom: 1px solid var(--border);
-      font-weight: normal;
-      color: #111;
+      scroll-margin-top: 24px;
     }
 
-    p, li {
-      font-size: 1rem;
+    p {
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font-size: 1.03rem;
     }
 
     a {
@@ -122,28 +157,100 @@
       text-decoration: underline;
     }
 
-    ul {
-      padding-left: 1.2rem;
+    /* Research Interests */
+    .interests {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 0.5rem;
     }
 
-    li {
-      margin-bottom: 0.7rem;
+    .interest-pill {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.83rem;
+      color: var(--text);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 11px;
+      border-radius: 999px;
     }
 
-    .venue {
+    /* Ongoing Projects */
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .project-item {
+      border-left: 2px solid var(--border);
+      padding-left: 16px;
+      font-size: 1rem;
+    }
+
+    .project-title {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Publications */
+    .pub-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .pub-item {
+      padding: 12px 0;
+      border-bottom: 1px solid #efefe9;
+      font-size: 1rem;
+    }
+
+    .pub-item:first-child {
+      padding-top: 2px;
+    }
+
+    .pub-item:last-child {
+      border-bottom: none;
+    }
+
+    .pub-title {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .pub-authors {
+      display: block;
+      font-size: 0.95rem;
+      color: #333;
+      margin-top: 2px;
+    }
+
+    .pub-venue {
+      font-size: 0.94rem;
       color: var(--muted);
+      font-style: italic;
+    }
+
+    .pub-links {
+      display: inline-flex;
+      gap: 6px;
+      margin-left: 6px;
+      vertical-align: baseline;
     }
 
     .tag {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.78rem;
-      background-color: var(--tag-bg);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.74rem;
+      font-style: normal;
+      font-weight: 500;
+      background-color: var(--accent-soft);
       color: var(--accent);
       padding: 2px 7px;
       border-radius: 3px;
-      border: 1px solid #d9e2ec;
-      margin-left: 4px;
+      border: 1px solid #d5e2f0;
       white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
     .tag:hover {
@@ -152,13 +259,75 @@
       text-decoration: none;
     }
 
+    /* Two-column rows for Teaching, Background, Awards */
+    .cv-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .cv-row {
+      display: grid;
+      grid-template-columns: 135px 1fr;
+      gap: 16px;
+      align-items: baseline;
+    }
+
+    .cv-date {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .cv-desc {
+      font-size: 1rem;
+    }
+
+    .cv-sub {
+      display: block;
+      font-size: 0.93rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Footer */
     footer {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 0.8rem;
       color: var(--muted);
       margin-top: 3.5rem;
-      padding-top: 1rem;
+      padding-top: 1.1rem;
       border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        margin-top: 32px;
+      }
+      .header-top {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 16px;
+      }
+      .headshot {
+        width: 100px;
+        height: 100px;
+      }
+      .cv-row {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+    }
+
+    @media print {
+      body { border-top: none; background: #fff; }
+      nav { display: none; }
+      .cv-btn { display: none; }
     }
   </style>
 </head>
@@ -171,11 +340,14 @@
           <h1>Mihir Hasabnis</h1>
           <p class="meta">
             Assistant Professor of Applied Mathematics<br>
-            School of Computing and Data Sciences, FLAME University<br>
-            <a href="mailto:mihir.hasabnis@flame.edu.in">mihir.hasabnis@flame.edu.in</a> &middot;
-            <a href="mailto:mihirhasabanis@gmail.com">mihirhasabanis@gmail.com</a> &middot;
-            <a href="cv.pdf"><strong>Curriculum Vitae (PDF)</strong></a>
+            School of Computing and Data Sciences, FLAME University
           </p>
+          <div class="header-links">
+            <a class="cv-btn" href="cv.pdf">Curriculum Vitae (PDF)</a>
+            <a href="mailto:mihir.hasabnis@flame.edu.in">mihir.hasabnis@flame.edu.in</a>
+            <span style="color: var(--border);">|</span>
+            <a href="mailto:mihirhasabanis@gmail.com">mihirhasabanis@gmail.com</a>
+          </div>
         </div>
         <img src="photo.jpg" alt="Mihir Hasabnis" class="headshot">
       </div>
@@ -195,105 +367,181 @@
     </p>
 
     <h2 id="research">Research Interests</h2>
-    <p>
-      Probabilistic Combinatorics, Spectral Clustering, Graph Representation Learning and Graph Neural Networks, and their applications to Historical Document Layout Analysis and Handwritten Text Recognition (OCR).
-    </p>
+    <div class="interests">
+      <span class="interest-pill">Probabilistic Combinatorics</span>
+      <span class="interest-pill">Spectral Clustering</span>
+      <span class="interest-pill">Graph Representation Learning &amp; GNNs</span>
+      <span class="interest-pill">Historical Document Layout Analysis</span>
+      <span class="interest-pill">Handwritten Text Recognition (OCR)</span>
+    </div>
 
     <h2 id="projects">Ongoing Projects</h2>
-    <ul>
-      <li>
-        Designing a behavioral study that extends prospect theory's probability-weighting function from financial risk to moral decision-making, with <a href="https://www.linkedin.com/in/abhishek-sahai-50984321/">Prof. Abhishek Sahai</a> and <a href="https://scholar.google.com/citations?user=g_Vt_9sAAAAJ&amp;hl=en&amp;oi=ao">Dhwani Balchandani</a>.
-      </li>
-      <li>
-        The Interdisciplinary Major Project (IMP) at FLAME University is a 4th-year undergraduate group research project where students across specializations collaborate under faculty guidance. Under this program, I am guiding <em>KrishiSetu: Changing the Landscape for Indian Agriculture</em> with Ayan Baweja, <a href="https://scholar.google.com/citations?user=g_Vt_9sAAAAJ&amp;hl=en&amp;oi=ao">Dhwani Balchandani</a>, Heetej Jagatia, Mihika Desai, Prisha Basu, and Tanishq Halankar—building a district-level crop-recommendation dashboard and policy brief that integrate climate, water, and economic factors, with a satellite-data pilot for Mandya, Karnataka.
-      </li>
-    </ul>
+    <div class="project-list">
+      <div class="project-item">
+        <span class="project-title">Prospect Theory in Moral Decision-Making</span> — Designing a behavioral study that extends prospect theory's probability-weighting function from financial risk to moral decision-making, with <a href="https://www.linkedin.com/in/abhishek-sahai-50984321/">Prof. Abhishek Sahai</a> and <a href="https://scholar.google.com/citations?user=g_Vt_9sAAAAJ&amp;hl=en&amp;oi=ao">Dhwani Balchandani</a>.
+      </div>
+      <div class="project-item">
+        <span class="project-title">Interdisciplinary Major Project (IMP), FLAME University</span> — The IMP is a 4th-year undergraduate group research project where students across specializations collaborate under faculty guidance. Under this program, I am guiding <em>KrishiSetu: Changing the Landscape for Indian Agriculture</em> with Ayan Baweja, <a href="https://scholar.google.com/citations?user=g_Vt_9sAAAAJ&amp;hl=en&amp;oi=ao">Dhwani Balchandani</a>, Heetej Jagatia, Mihika Desai, Prisha Basu, and Tanishq Halankar—building a district-level crop-recommendation dashboard and policy brief that integrate climate, water, and economic factors, with a satellite-data pilot for Mandya, Karnataka.
+      </div>
+    </div>
 
     <h2 id="publications">Publications</h2>
-    <ul>
-      <li>
-        K. Chincholikar, K. Gopalan, <strong>M. Hasabnis</strong>.
-        <em>Impact of Iterative Fine-Tuning on Transcription Accuracy in Complex Historical Sanskrit Manuscripts</em>.
-        <span class="venue">ECCV 2026 Workshop on Curated Data for Efficient Learning (CDEL), 2026.</span>
-        <a class="tag" href="https://openreview.net/forum?id=uaW2R4cjK9">OpenReview</a>
-        <a class="tag" href="https://arxiv.org/abs/2608.18696">arXiv</a>
+    <ul class="pub-list">
+      <li class="pub-item">
+        <span class="pub-title">Impact of Iterative Fine-Tuning on Transcription Accuracy in Complex Historical Sanskrit Manuscripts</span>
+        <span class="pub-authors">K. Chincholikar, K. Gopalan, <strong>M. Hasabnis</strong></span>
+        <span class="pub-venue">ECCV 2026 Workshop on Curated Data for Efficient Learning (CDEL), 2026</span>
+        <span class="pub-links">
+          <a class="tag" href="https://openreview.net/forum?id=uaW2R4cjK9">OpenReview</a>
+          <a class="tag" href="https://arxiv.org/abs/2608.18696">arXiv</a>
+        </span>
       </li>
-      <li>
-        K. Chincholikar, K. Gopalan, <strong>M. Hasabnis</strong>.
-        <em>Towards Text-Line Segmentation of Historical Documents Using Graph Neural Networks</em>.
-        <span class="venue">ICLR 2026 Workshop on Geometry-grounded Representation Learning and Generative Modeling (GRaM), PMLR 326:88–108, 2026.</span>
-        <a class="tag" href="https://openreview.net/forum?id=0GoutqIh3l">OpenReview</a>
-        <a class="tag" href="https://proceedings.mlr.press/v326/">PMLR</a>
+      <li class="pub-item">
+        <span class="pub-title">Towards Text-Line Segmentation of Historical Documents Using Graph Neural Networks</span>
+        <span class="pub-authors">K. Chincholikar, K. Gopalan, <strong>M. Hasabnis</strong></span>
+        <span class="pub-venue">ICLR 2026 Workshop on Geometry-grounded Representation Learning and Generative Modeling (GRaM), PMLR 326:88–108, 2026</span>
+        <span class="pub-links">
+          <a class="tag" href="https://openreview.net/forum?id=0GoutqIh3l">OpenReview</a>
+          <a class="tag" href="https://proceedings.mlr.press/v326/">PMLR</a>
+        </span>
       </li>
-      <li>
-        D. Chakraborti, A. Frieze, <strong>M. Hasabnis</strong>.
-        <em>Colorful Hamilton cycles in random graphs</em>.
-        <span class="venue">SIAM Journal on Discrete Mathematics (SIDMA), 2023.</span>
-        <a class="tag" href="https://epubs.siam.org/doi/abs/10.1137/21M1403291">SIDMA</a>
-        <a class="tag" href="https://arxiv.org/abs/2103.03916">arXiv</a>
+      <li class="pub-item">
+        <span class="pub-title">Colorful Hamilton cycles in random graphs</span>
+        <span class="pub-authors">D. Chakraborti, A. Frieze, <strong>M. Hasabnis</strong></span>
+        <span class="pub-venue">SIAM Journal on Discrete Mathematics (SIDMA), 2023</span>
+        <span class="pub-links">
+          <a class="tag" href="https://epubs.siam.org/doi/abs/10.1137/21M1403291">SIDMA</a>
+          <a class="tag" href="https://arxiv.org/abs/2103.03916">arXiv</a>
+        </span>
       </li>
-      <li>
-        D. Chakraborti, D. Chen, <strong>M. Hasabnis</strong>.
-        <em>Minimizing the number of edges in K<sub>s,t</sub>-saturated bipartite graphs</em>.
-        <span class="venue">SIAM Journal on Discrete Mathematics (SIDMA), 2021.</span>
-        <a class="tag" href="https://epubs.siam.org/doi/abs/10.1137/20M1368835">SIDMA</a>
-        <a class="tag" href="https://arxiv.org/abs/2009.07651">arXiv</a>
+      <li class="pub-item">
+        <span class="pub-title">Minimizing the number of edges in K<sub>s,t</sub>-saturated bipartite graphs</span>
+        <span class="pub-authors">D. Chakraborti, D. Chen, <strong>M. Hasabnis</strong></span>
+        <span class="pub-venue">SIAM Journal on Discrete Mathematics (SIDMA), 2021</span>
+        <span class="pub-links">
+          <a class="tag" href="https://epubs.siam.org/doi/abs/10.1137/20M1368835">SIDMA</a>
+          <a class="tag" href="https://arxiv.org/abs/2009.07651">arXiv</a>
+        </span>
       </li>
-      <li>
-        D. Chakraborti, A. Frieze, S. Haber, <strong>M. Hasabnis</strong>.
-        <em>Isomorphism for Random k-Uniform Hypergraphs</em>.
-        <span class="venue">Information Processing Letters, Vol. 166, 2021.</span>
-        <a class="tag" href="https://www.sciencedirect.com/science/article/pii/S0020019020301265">Journal</a>
-        <a class="tag" href="https://arxiv.org/abs/2002.06953">arXiv</a>
+      <li class="pub-item">
+        <span class="pub-title">Isomorphism for Random k-Uniform Hypergraphs</span>
+        <span class="pub-authors">D. Chakraborti, A. Frieze, S. Haber, <strong>M. Hasabnis</strong></span>
+        <span class="pub-venue">Information Processing Letters, Vol. 166, 2021</span>
+        <span class="pub-links">
+          <a class="tag" href="https://www.sciencedirect.com/science/article/pii/S0020019020301265">Journal</a>
+          <a class="tag" href="https://arxiv.org/abs/2002.06953">arXiv</a>
+        </span>
       </li>
-      <li>
-        D. Chakraborti, <strong>M. Hasabnis</strong>.
-        <em>The threshold for the full perfect matching color profile in a random coloring of random graphs</em>.
-        <span class="venue">The Electronic Journal of Combinatorics, Vol. 28, 2021.</span>
-        <a class="tag" href="https://www.combinatorics.org/ojs/index.php/eljc/article/view/v28i1p21">Journal</a>
-        <a class="tag" href="https://arxiv.org/abs/1910.07674">arXiv</a>
+      <li class="pub-item">
+        <span class="pub-title">The threshold for the full perfect matching color profile in a random coloring of random graphs</span>
+        <span class="pub-authors">D. Chakraborti, <strong>M. Hasabnis</strong></span>
+        <span class="pub-venue">The Electronic Journal of Combinatorics, Vol. 28, 2021</span>
+        <span class="pub-links">
+          <a class="tag" href="https://www.combinatorics.org/ojs/index.php/eljc/article/view/v28i1p21">Journal</a>
+          <a class="tag" href="https://arxiv.org/abs/1910.07674">arXiv</a>
+        </span>
       </li>
-      <li>
-        D. Chakraborti, A. Frieze, <strong>M. Hasabnis</strong>.
-        <em>The game chromatic number of a random hypergraph</em>.
-        <span class="venue">Discrete Mathematics and Applications, pp. 153–175, Springer, 2020.</span>
-        <a class="tag" href="https://doi.org/10.1007/978-3-030-55857-4_6">Springer</a>
-        <a class="tag" href="https://arxiv.org/abs/1902.03130">arXiv</a>
+      <li class="pub-item">
+        <span class="pub-title">The game chromatic number of a random hypergraph</span>
+        <span class="pub-authors">D. Chakraborti, A. Frieze, <strong>M. Hasabnis</strong></span>
+        <span class="pub-venue">Discrete Mathematics and Applications, pp. 153–175, Springer, 2020</span>
+        <span class="pub-links">
+          <a class="tag" href="https://doi.org/10.1007/978-3-030-55857-4_6">Springer</a>
+          <a class="tag" href="https://arxiv.org/abs/1902.03130">arXiv</a>
+        </span>
       </li>
     </ul>
 
     <h2 id="teaching">Teaching &amp; Academic Service (FLAME University)</h2>
-    <ul>
-      <li><strong>Fall 2026:</strong> MATH336 Mathematical Optimization; CSIT231 Mathematics for Computer Science</li>
-      <li><strong>Spring 2026:</strong> MATH103 Elements of Probability; MATH203 Introduction to Probability and Statistics</li>
-      <li><strong>Fall 2025:</strong> MATH336 Mathematical Optimization; CSIT231 Mathematics for Computer Science</li>
-      <li><strong>Spring 2025:</strong> MATH203 Introduction to Probability and Statistics</li>
-      <li><strong>Committee Service:</strong> Member, Center for Mathematical Modelling Committee</li>
-    </ul>
+    <div class="cv-grid">
+      <div class="cv-row">
+        <div class="cv-date">Fall 2026</div>
+        <div class="cv-desc">MATH336 Mathematical Optimization; CSIT231 Mathematics for Computer Science</div>
+      </div>
+      <div class="cv-row">
+        <div class="cv-date">Spring 2026</div>
+        <div class="cv-desc">MATH103 Elements of Probability; MATH203 Introduction to Probability and Statistics</div>
+      </div>
+      <div class="cv-row">
+        <div class="cv-date">Fall 2025</div>
+        <div class="cv-desc">MATH336 Mathematical Optimization; CSIT231 Mathematics for Computer Science</div>
+      </div>
+      <div class="cv-row">
+        <div class="cv-date">Spring 2025</div>
+        <div class="cv-desc">MATH203 Introduction to Probability and Statistics</div>
+      </div>
+      <div class="cv-row">
+        <div class="cv-date">Service</div>
+        <div class="cv-desc">Member, Center for Mathematical Modelling Committee</div>
+      </div>
+    </div>
 
     <h2 id="background">Employment &amp; Education</h2>
-    <ul>
-      <li><strong>Assistant Professor of Applied Mathematics</strong>, FLAME University (Jan 2025 – present)</li>
-      <li><strong>Postdoctoral Fellow</strong>, Data Science Department, IISER Pune (May 2023 – Dec 2024)</li>
-      <li>
-        <strong>M.S., Ph.D. in Algorithms, Combinatorics, and Optimization (ACO)</strong>, Carnegie Mellon University (2016 – 2022)<br>
-        <em>Thesis: Topics in Extremal Structures and Random Graphs</em>
-      </li>
-      <li><strong>Integrated M.Sc. in Mathematics and Computing</strong>, IIT Kharagpur (2011 – 2016)</li>
-    </ul>
+    <div class="cv-grid">
+      <div class="cv-row">
+        <div class="cv-date">Jan 2025 – Present</div>
+        <div class="cv-desc">
+          <strong>Assistant Professor of Applied Mathematics</strong>
+          <span class="cv-sub">School of Computing and Data Sciences, FLAME University</span>
+        </div>
+      </div>
+      <div class="cv-row">
+        <div class="cv-date">May 2023 – Dec 2024</div>
+        <div class="cv-desc">
+          <strong>Postdoctoral Fellow</strong>
+          <span class="cv-sub">Department of Data Science, IISER Pune</span>
+        </div>
+      </div>
+      <div class="cv-row">
+        <div class="cv-date">2016 – 2022</div>
+        <div class="cv-desc">
+          <strong>M.S., Ph.D. in Algorithms, Combinatorics, and Optimization (ACO)</strong>
+          <span class="cv-sub">Carnegie Mellon University · <em>Thesis: Topics in Extremal Structures and Random Graphs</em></span>
+        </div>
+      </div>
+      <div class="cv-row">
+        <div class="cv-date">2011 – 2016</div>
+        <div class="cv-desc">
+          <strong>Integrated M.Sc. in Mathematics and Computing</strong>
+          <span class="cv-sub">Indian Institute of Technology Kharagpur</span>
+        </div>
+      </div>
+    </div>
 
     <h2 id="awards">Selected Honours &amp; Awards</h2>
-    <ul>
-      <li><strong>INSPIRE Faculty Fellowship</strong>, Department of Science and Technology (DST), Government of India (2025) — a national fellowship supporting early-career Ph.D. researchers with a 5-year independent research grant in basic and applied sciences.</li>
-      <li>MITACS Summer Research Scholar, Wilfrid Laurier University, Canada (2015)</li>
-      <li>DAAD WISE Summer Research Scholar, TU Braunschweig, Germany (2014)</li>
-      <li>INSPIRE Scholarship, Department of Science and Technology, India (2011 – 2016)</li>
-      <li>Indian National Mathematical Olympiad (INMO) Awardee, Rank 13 in India; IMO Team Selection Camp (2010, 2011)</li>
-      <li>Kishore Vaigyanik Protsahan Yojana (KVPY) Scholarship (2010)</li>
-    </ul>
+    <div class="cv-grid">
+      <div class="cv-row">
+        <div class="cv-date">2025</div>
+        <div class="cv-desc">
+          <strong>INSPIRE Faculty Fellowship</strong>, Department of Science and Technology (DST), Government of India
+          <span class="cv-sub">National fellowship supporting early-career Ph.D. researchers with a 5-year independent research grant in basic and applied sciences.</span>
+        </div>
+      </div>
+      <div class="cv-row">
+        <div class="cv-date">2015</div>
+        <div class="cv-desc">MITACS Summer Research Scholar, Wilfrid Laurier University, Canada</div>
+      </div>
+      <div class="cv-row">
+        <div class="cv-date">2014</div>
+        <div class="cv-desc">DAAD WISE Summer Research Scholar, TU Braunschweig, Germany</div>
+      </div>
+      <div class="cv-row">
+        <div class="cv-date">2011 – 2016</div>
+        <div class="cv-desc">INSPIRE Scholarship, Department of Science and Technology, India</div>
+      </div>
+      <div class="cv-row">
+        <div class="cv-date">2010, 2011</div>
+        <div class="cv-desc">Indian National Mathematical Olympiad (INMO) Awardee, Rank 13 in India; IMO Team Selection Camp</div>
+      </div>
+      <div class="cv-row">
+        <div class="cv-date">2010</div>
+        <div class="cv-desc">Kishore Vaigyanik Protsahan Yojana (KVPY) Scholarship</div>
+      </div>
+    </div>
 
     <footer>
-      Last updated: December 2026
+      <span>Mihir Hasabnis · FLAME University</span>
+      <span>Last updated: December 2026</span>
     </footer>
 
   </div>
